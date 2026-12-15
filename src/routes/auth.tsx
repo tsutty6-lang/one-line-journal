@@ -33,12 +33,12 @@ function AuthPage() {
     if (mode === "signup") {
       const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/diary" } });
       setBusy(false);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       toast.success("確認メールを送りました。メール内のリンクを開いてください。");
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) return toast.error("メールアドレスかパスワードが違います");
+      if (error) { toast.error("メールアドレスかパスワードが違います"); return; }
       navigate({ to: "/diary" });
     }
   }

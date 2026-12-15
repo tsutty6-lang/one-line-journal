@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Plan limits live in src/lib/plan.ts (tested in src/test/plan.test.ts); AI usage = diaries with ai_comment this UTC month — single source of truth.
+- ai_comment is written only server-side via supabaseAdmin; RLS blocks client inserts with a comment and client updates.
+- Stripe uses own keys (STRIPE_SECRET_KEY, STRIPE_PRICE_ID, STRIPE_WEBHOOK_SECRET) via REST fetch, no SDK; webhook at /api/public/stripe-webhook verifies the signature and upserts public.subscriptions.
+- OpenAI via OPENAI_API_KEY (optional OPENAI_MODEL) in src/lib/ai.server.ts.
